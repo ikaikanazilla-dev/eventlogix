@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 48" width="240" height="48" fill="none">
+  <defs>
+    <linearGradient id="evxCrimsonDark" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E11D48"/>
+      <stop offset="100%" stop-color="#BE123C"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="4" width="40" height="40" rx="11" fill="url(#evxCrimsonDark)"/>
+  <path d="M31.3 29.5V18.5a2.2 2.2 0 0 0-1.1-1.9l-7.1-4.1a2.2 2.2 0 0 0-2.2 0l-7.1 4.1a2.2 2.2 0 0 0-1.1 1.9v11a2.2 2.2 0 0 0 1.1 1.9l7.1 4.1a2.2 2.2 0 0 0 2.2 0l7.1-4.1a2.2 2.2 0 0 0 1.1-1.9Z" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M13 17.5 22 22.7l9-5.2" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M22 35.8V22.7" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="54" y="31" fill="#0A0A0A" font-family="Cal Sans, Poppins, ui-sans-serif, system-ui, sans-serif" font-size="21" font-weight="700" letter-spacing="2">EVENTLOGIX</text>
+</svg>

@@ -1,0 +1,96 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+
+@theme {
+    --color-offblack: #121212;
+    --color-deepblack: #0A0A0A;
+    --color-surface: #1A1A1A;
+    --color-elevated: #222222;
+    --color-crimson-400: #E11D48;
+    --color-crimson-500: #BE123C;
+
+    --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Cal Sans', 'Poppins', ui-sans-serif, system-ui, sans-serif;
+
+    --ease-premium: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@layer base {
+    body {
+        background-color: #121212;
+        color: #FFFFFF;
+        font-family: var(--font-sans);
+    }
+}
+
+.font-display {
+    font-family: var(--font-display);
+}
+
+.bg-crimson-gradient {
+    background-image: linear-gradient(135deg, #E11D48 0%, #BE123C 100%);
+}
+
+.glass-header {
+    background: rgba(18, 18, 18, 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-panel {
+    background: rgba(26, 26, 26, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.pulse-green {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+    animation: eventlogix-pulse 2s infinite;
+}
+
+@keyframes eventlogix-pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+        transform: scale(0.95);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(34, 197, 94, 0);
+        transform: scale(1);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+        transform: scale(0.95);
+    }
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.premium {
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+details > summary {
+    list-style: none;
+}
+
+details > summary::-webkit-details-marker {
+    display: none;
+}
+
+@media print {
+    .no-print {
+        display: none !important;
+    }
+}
