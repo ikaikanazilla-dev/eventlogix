@@ -1,208 +1,281 @@
-<p align="center">
-  <img src="public/images/brand/logo-horizontal-dark.svg" width="240" alt="EVENTLOGIX Logo">
-</p>
+# EVENTLOGIX
 
-<h3 align="center">Every Asset. Every Event. Under Control.</h3>
+**Sistem Manajemen Inventaris dan Logistik Peralatan Event**
 
-<p align="center">
-  Sistem Manajemen Inventaris Gudang, Pengajuan Logistik, Peminjaman, Distribusi, dan Monitoring Kondisi Peralatan Event berbasis Laravel &amp; MySQL.
-</p>
+EVENTLOGIX adalah aplikasi web untuk membantu pengelolaan inventaris
+peralatan dan kebutuhan logistik kegiatan event. Aplikasi ini
+menghubungkan proses pendataan barang, pengelolaan event, pengajuan
+kebutuhan logistik, persetujuan dan alokasi stok, peminjaman, distribusi
+ke lokasi acara, pengembalian, pemantauan kondisi barang, hingga
+pelaporan operasional.
 
----
+🌐 **Website:** https://eventlogix.site.je/
 
-## Tentang EVENTLOGIX
+## Daftar Isi
 
-**EVENTLOGIX** adalah platform terpusat untuk mengelola siklus hidup aset produksi event secara menyeluruh — mulai dari pencatatan stok gudang, pengajuan kebutuhan logistik oleh koordinator event, verifikasi dan alokasi stok berbasis transaksi database, penerbitan Surat Jalan A4 &amp; pelacakan pengiriman oleh petugas lapangan, inspeksi pengembalian (baik maupun rusak), hingga pelaporan analitik eksekutif.
+-   [Fitur Utama](#fitur-utama)
+-   [Peran Pengguna](#peran-pengguna)
+-   [Alur Operasional](#alur-operasional)
+-   [Teknologi](#teknologi)
+-   [Akun Demo](#akun-demo)
+-   [Menjalankan Project Secara
+    Lokal](#menjalankan-project-secara-lokal)
+-   [Pengujian](#pengujian)
+-   [Keamanan](#keamanan)
 
----
+## Fitur Utama
 
-## Teknologi yang Digunakan
+### Inventaris dan Stok
 
-### Backend
-- **PHP**: `^8.3`
-- **Framework**: Laravel `^13.17`
-- **Database**: MySQL 8.0+ (Eloquent ORM, Migrations, Seeders, `DB::transaction` &amp; `lockForUpdate()`)
-- **PDF &amp; Surat Jalan**: `barryvdh/laravel-dompdf` (`^3.1`)
-- **Excel Export (`.xlsx`)**: `openspout/openspout` (`^5.3`)
+-   Pengelolaan data barang dan kategori inventaris.
+-   Pencatatan jumlah stok total, tersedia, dipinjam, dan rusak.
+-   Penyesuaian stok dan histori pergerakan barang.
+-   Pencarian, filter, pengurutan, dan pagination data inventaris.
+-   Pemantauan kondisi barang serta dokumentasi foto.
 
-### Frontend
-- **Templating**: Laravel Blade
-- **Styling**: Tailwind CSS `^4.0` (`@tailwindcss/vite`)
-- **Interaktivitas &amp; Grafik**: Alpine.js `^3.17`, Chart.js `^4.6`
-- **Animasi &amp; Ikon**: GSAP `^3.15` + ScrollTrigger, Lenis `^1.3`, Iconify / Lucide
-- **Bundler**: Vite `^8.0`
+### Event dan Permintaan Logistik
 
-### Testing &amp; QA
-- **Automated Backend/Unit/Feature**: PHPUnit `^12.5`
-- **Browser &amp; Responsive QA**: `playwright-core` `^1.66` + Google Chrome headless
+-   Pengelolaan data event oleh koordinator.
+-   Pengajuan kebutuhan logistik dengan banyak item dalam satu
+    permintaan.
+-   Pemeriksaan ketersediaan stok.
+-   Proses persetujuan atau penolakan permintaan.
+-   Alokasi stok melalui transaksi database untuk menjaga konsistensi
+    data.
 
----
+### Peminjaman, Pengembalian, dan Distribusi
 
-## Role Pengguna &amp; Fitur Utama
+-   Pencatatan peminjaman barang berdasarkan permintaan yang disetujui.
+-   Pengembalian barang secara sebagian maupun keseluruhan.
+-   Pemisahan barang baik dan barang rusak saat proses pengembalian.
+-   Pengelolaan distribusi barang dan penugasan petugas lapangan.
+-   Pembaruan status pengiriman secara bertahap.
+-   Surat jalan format A4 yang dapat dicetak atau diunduh sebagai PDF.
 
-| Role | Identifier | Tanggung Jawab &amp; Fitur Utama |
-|---|---|---|
-| **Admin Gudang** | `admin_gudang` | Mengelola inventaris barang, kategori, penyesuaian stok (audit trail `stock_movements`), manajemen akun user, verifikasi/approval permintaan logistik, pembuatan distribusi, inspeksi pengembalian, laporan &amp; export. |
-| **Koordinator Event** | `koordinator_event` | Mengelola data event miliknya, melihat ketersediaan stok gudang, mengajukan permintaan logistik multi-item, memantau status permintaan dan distribusi untuk event miliknya. |
-| **Petugas Lapangan** | `petugas_lapangan` | Melihat tugas distribusi yang ditugaskan kepadanya, mengakses &amp; mencetak Surat Jalan A4, memperbarui status pengiriman (`ready` &rarr; `picked_up` &rarr; `in_transit` &rarr; `delivered` &rarr; `received` &rarr; `returned`), dan mencatat inspeksi kondisi alat. |
-| **Manajer / Pimpinan** | `manajer` | Mengakses Executive Overview dashboard (utilisasi aset, fulfillment rate, tren bulanan), meninjau antrian persetujuan, melihat 8 jenis laporan operasional (Print, PDF, Excel), dan mengaudit Activity Logs. |
+### Monitoring dan Laporan
 
----
+-   Dashboard berbeda sesuai peran pengguna.
+-   Monitoring kondisi dan pergerakan inventaris.
+-   Notifikasi dan activity log.
+-   Delapan jenis laporan operasional.
+-   Filter laporan, cetak, ekspor PDF, dan ekspor Excel (`.xlsx`).
 
-## Demo Access (Click to Fill)
+## Peran Pengguna
 
-Halaman login (`/login`) menyediakan panel **Demo Access (Click to Fill)** dengan empat tombol role untuk mempercepat pengujian di environment pengembangan:
+  -----------------------------------------------------------------------
+  Role                                Tanggung Jawab
+  ----------------------------------- -----------------------------------
+  **Admin Gudang**                    Mengelola inventaris, kategori,
+                                      pengguna, stok, persetujuan
+                                      permintaan, peminjaman, dan
+                                      distribusi.
 
-1. **Admin Gudang** (`admin@eventlogix.com`) — *Warehouse overview*
-2. **Koordinator Event** (`koordinator@eventlogix.com`) — *Logistics planning*
-3. **Petugas Lapangan** (`petugas@eventlogix.com`) — *Field operations*
-4. **Manajer** (`manajer@eventlogix.com`) — *Executive analytics*
+  **Koordinator Event**               Mengelola event serta mengajukan
+                                      kebutuhan logistik untuk event yang
+                                      ditangani.
 
-### Cara Penggunaan
-1. Buka halaman login (`/login`).
-2. Klik salah satu tombol pada bagian **Demo Access (Click to Fill)**.
-3. Field **Email Address** dan **Password** akan terisi otomatis sesuai role yang dipilih (dan tetap dapat diedit).
-4. Tekan tombol **Sign In** untuk masuk melalui proses autentikasi standar Laravel.
-5. Anda akan diarahkan secara otomatis ke dashboard sesuai role akun tersebut.
+  **Petugas Lapangan**                Menjalankan tugas distribusi,
+                                      memperbarui status pengiriman, dan
+                                      membantu proses pengembalian
+                                      barang.
 
-### Ketentuan Keamanan Demo Access
-- Panel **Demo Access** hanya dirender pada environment `local` dan `testing`.
-- Pada environment `production`, panel dan skrip pengisian otomatis **tidak dirender sama sekali**.
-- Sumber konfigurasi tunggal akun dan password demo didefinisikan di [`config/demo.php`](config/demo.php) yang membaca variabel environment `DEMO_USER_PASSWORD` dan disinkronkan langsung dengan [`database/seeders/DatabaseSeeder.php`](database/seeders/DatabaseSeeder.php).
-- Tidak ada endpoint login bypass; seluruh login tetap melalui validasi, CSRF protection, rate limiting, pengecekan akun aktif (`is_active`), dan verifikasi hash password.
+  **Manajer / Pimpinan**              Memantau dashboard eksekutif,
+                                      kondisi operasional, dan laporan.
+  -----------------------------------------------------------------------
 
----
+## Alur Operasional
 
-## Persyaratan Sistem
+1.  Admin Gudang mendata barang, kategori, dan jumlah stok inventaris.
+2.  Koordinator Event membuat event dan mengajukan kebutuhan logistik.
+3.  Admin Gudang memeriksa ketersediaan stok, lalu menyetujui atau
+    menolak permintaan.
+4.  Permintaan yang disetujui diproses menjadi peminjaman dan
+    dialokasikan untuk distribusi.
+5.  Petugas Lapangan menerima tugas dan memperbarui status pengiriman
+    hingga barang diterima.
+6.  Setelah kegiatan, barang dikembalikan dan diperiksa kondisinya.
+7.  Manajer memantau ringkasan operasional dan laporan melalui
+    dashboard.
 
-- **PHP** >= 8.3 (dengan ekstensi `pdo_mysql`, `mbstring`, `xml`, `curl`, `zip`, `intl`, `fileinfo`)
-- **Composer** >= 2.x
-- **Node.js** >= 20.x &amp; **npm**
-- **MySQL** >= 8.0
+## Teknologi
 
----
+  Teknologi        Kegunaan
+  ---------------- ---------------------------------------
+  Laravel 13       Framework aplikasi backend
+  PHP 8.3+         Bahasa pemrograman
+  MySQL 8          Database aplikasi
+  Blade            Template antarmuka
+  Tailwind CSS 4   Styling antarmuka
+  Vite 8           Build asset frontend
+  Alpine.js        Interaksi antarmuka
+  Chart.js         Visualisasi data dan grafik
+  GSAP             Animasi antarmuka
+  Lenis            Pengalaman scrolling
+  DomPDF           Pembuatan dokumen PDF dan surat jalan
+  OpenSpout        Ekspor laporan Excel
 
-## Instalasi &amp; Konfigurasi Lokal
+## Akun Demo
 
-1. **Clone / masuk ke direktori proyek dan instal dependensi:**
-   ```bash
-   composer install
-   npm install
-   ```
+Akun berikut disediakan untuk demonstrasi pada database development.
+Berdasarkan konfigurasi bawaan project, password default seeder adalah
+**`password`** untuk seluruh akun di bawah ini, kecuali nilai
+`DEMO_USER_PASSWORD` di environment diubah.
 
-2. **Siapkan file `.env`:**
-   ```bash
-   cp .env.example .env
-   php artisan key:generate
-   ```
+  Role                 Email                          Password Default
+  -------------------- ------------------------------ ------------------
+  Admin Gudang         `admin@eventlogix.com`         `password`
+  Koordinator Event    `koordinator@eventlogix.com`   `password`
+  Petugas Lapangan     `petugas@eventlogix.com`       `password`
+  Manajer / Pimpinan   `manajer@eventlogix.com`       `password`
 
-3. **Konfigurasi Database MySQL &amp; Demo Password di `.env`:**
-   ```env
-   APP_NAME=EVENTLOGIX
-   APP_ENV=local
+**Website:** https://eventlogix.site.je/
 
-   DB_CONNECTION=mysql
-   DB_HOST=127.0.0.1
-   DB_PORT=3306
-   DB_DATABASE=eventlogix
-   DB_USERNAME=root
-   DB_PASSWORD=
+> **Catatan:** Kredensial di atas mengikuti konfigurasi seeder
+> development. Akun pada website online dapat berbeda atau belum
+> tersedia, tergantung database dan konfigurasi deployment. Jangan
+> gunakan password demo untuk akun produksi. Sebelum repository dibuat
+> publik, pastikan akun demo tidak memiliki akses ke data atau operasi
+> penting pada lingkungan produksi.
 
-   # Opsional: atur password untuk akun demo seeder pada environment local/testing
-   DEMO_USER_PASSWORD=
-   ```
-   *(Pastikan database MySQL `eventlogix` dan `eventlogix_testing` untuk pengujian PHPUnit sudah dibuat.)*
+## Menjalankan Project Secara Lokal
 
-4. **Jalankan migrasi, seeder, dan storage link:**
-   ```bash
-   php artisan migrate --seed
-   php artisan storage:link
-   ```
+### Persyaratan
 
-5. **Kompilasi asset frontend (Vite):**
-   ```bash
-   # Untuk production build lokal
-   npm run build
+-   PHP 8.3 atau lebih baru yang kompatibel dengan dependency project.
+-   Composer.
+-   Node.js dan npm.
+-   MySQL 8.
+-   Ekstensi PHP yang dibutuhkan Laravel dan dependency project.
 
-   # Atau untuk development server dengan hot reload
-   npm run dev
-   ```
+### 1. Clone repository
 
-6. **Jalankan server pengembangan Laravel:**
-   ```bash
-   php artisan serve
-   ```
-   Akses aplikasi melalui `http://127.0.0.1:8000`.
+Ganti `URL_REPOSITORY` dengan alamat repository GitHub project ini.
 
----
-
-## Pengujian &amp; Hasil QA Terbaru
-
-### Menjalankan Pengujian
-- **PHPUnit (Unit &amp; Feature Tests pada database `eventlogix_testing`):**
-  ```bash
-  php artisan test
-  ```
-- **Playwright Browser &amp; Responsive QA** *(memerlukan `playwright-core` &amp; Google Chrome terpasang dan server berjalan di `http://127.0.0.1:8765`)*:
-  ```bash
-  php artisan serve --host=127.0.0.1 --port=8765 &
-  node tests/Browser/qa-browser.mjs
-  ```
-
-### Hasil Verifikasi Terakhir
-- **Vite Production Build (`npm run build`)**: Passed (`942ms`).
-- **PHPUnit (`php artisan test`)**: **23 passed, 0 failed** (`125 assertions`), termasuk validasi visibilitas Demo Access di `testing` dan penyembunyiannya di `production`, serta batas otorisasi & validasi CRUD.
-- **Playwright Browser QA (`tests/Browser/qa-browser.mjs`)**: **1,072 passed, 0 failed** (`issues: []`):
-  - **35 halaman** diuji (publik, autentikasi, 4 dashboard role, seluruh CRUD, Surat Jalan, laporan, notifikasi, activity logs, profil).
-  - **12 viewport** diuji (`320px`, `360px`, `375px`, `390px`, `430px`, `768px`, `820px`, `1024px`, `1280px`, `1366px`, `1440px`, `1920px`).
-  - **4 akun Demo Access** berhasil diuji end-to-end (klik tombol Demo Access &rarr; email &amp; password terisi &rarr; klik Masuk &rarr; redirect ke dashboard masing-masing role &rarr; keluar berhasil).
-
-*Catatan:* Hasil QA di atas mencerminkan cakupan skenario yang telah diautomasi pada environment lokal dan belum mencakup uji beban produksi atau audit deployment server/HTTPS.
-
----
-
-## Struktur Proyek
-
-```text
-EVENTLOGIX/
-├── app/
-│   ├── Enums/              # Status & role enums beserta transisi state
-│   ├── Http/
-│   │   ├── Controllers/    # Controller per modul & 4 role dashboard
-│   │   └── Middleware/     # EnsureRole & EnsureUserIsActive
-│   ├── Models/             # Eloquent models & relasi
-│   ├── Notifications/      # Database notifications
-│   ├── Policies/           # Authorization policies (anti-IDOR)
-│   └── Services/           # Business logic transaksional (lockForUpdate)
-├── config/
-│   └── demo.php            # Single source of truth akun demo (local/testing)
-├── database/
-│   ├── factories/          # Model factories untuk testing
-│   ├── migrations/         # Skema MySQL terstandarisasi
-│   └── seeders/            # DatabaseSeeder data operasional & demo
-├── desain/                 # Referensi desain HTML awal (dipertahankan utuh)
-├── docs/                   # Dokumentasi desain, implementasi, QA, & demo
-├── public/                 # Asset publik, favicon, manifest, & build Vite
-├── resources/
-│   ├── css/                # Tailwind CSS v4 & Dark Luxury theme tokens
-│   ├── js/                 # Alpine.js, Chart.js, GSAP, Lenis, Iconify
-│   └── views/              # Blade templates & shared components
-├── routes/
-│   └── web.php             # Definisi seluruh route aplikasi
-└── tests/
-    ├── Browser/            # Playwright QA script (qa-browser.mjs)
-    ├── Feature/            # Feature & RBAC/workflow tests
-    └── Unit/               # Unit tests transisi & kalkulasi
+``` bash
+git clone URL_REPOSITORY
+cd EVENTLOGIX
 ```
 
----
+### 2. Install dependency
 
-## Dokumentasi Terkait
+``` bash
+composer install
+npm install
+```
 
-- [DESIGN_MAPPING.md](docs/DESIGN_MAPPING.md) — Pemetaan file `desain/` ke halaman Blade.
-- [IMPLEMENTATION_REPORT.md](docs/IMPLEMENTATION_REPORT.md) — Ringkasan arsitektur, migrasi, dan modul.
-- [QA_REPORT.md](docs/QA_REPORT.md) — Laporan audit fungsional, keamanan, dan perbaikan bug.
-- [RESPONSIVE_AUDIT_REPORT.md](docs/RESPONSIVE_AUDIT_REPORT.md) — Laporan audit responsivitas 12 viewport &amp; optimasi tabel mobile.
-- [BRAND_ASSET_REPORT.md](docs/BRAND_ASSET_REPORT.md) — Laporan implementasi logo, favicon, dan PWA manifest.
-- [DEMO_GUIDE.md](docs/DEMO_GUIDE.md) — Panduan skenario demo end-to-end.
-- [FINAL_ACCEPTANCE_REPORT.md](docs/FINAL_ACCEPTANCE_REPORT.md) — Laporan penerimaan akhir, batasan sistem, dan risiko menuju produksi.
+### 3. Siapkan file environment
+
+**Windows PowerShell:**
+
+``` powershell
+Copy-Item .env.example .env
+```
+
+**macOS/Linux:**
+
+``` bash
+cp .env.example .env
+```
+
+### 4. Konfigurasi database
+
+Buat database MySQL, misalnya `eventlogix`, kemudian sesuaikan bagian
+berikut pada file `.env`:
+
+``` env
+APP_NAME=EVENTLOGIX
+APP_ENV=local
+APP_DEBUG=true
+APP_URL=http://127.0.0.1:8000
+
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=eventlogix
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+Sesuaikan `DB_USERNAME` dan `DB_PASSWORD` dengan konfigurasi MySQL lokal
+masing-masing.
+
+### 5. Generate application key
+
+``` bash
+php artisan key:generate
+```
+
+### 6. Jalankan migration dan seeder
+
+``` bash
+php artisan migrate --seed
+```
+
+Seeder akan membuat data demonstrasi, termasuk akun untuk empat role
+yang tercantum pada bagian Akun Demo.
+
+### 7. Siapkan storage dan build frontend
+
+``` bash
+php artisan storage:link
+npm run build
+```
+
+### 8. Jalankan aplikasi
+
+``` bash
+php artisan serve
+```
+
+Buka aplikasi melalui browser:
+
+``` text
+http://127.0.0.1:8000
+```
+
+Halaman login dapat dibuka melalui:
+
+``` text
+http://127.0.0.1:8000/login
+```
+
+Untuk pengembangan frontend, jalankan Vite pada terminal terpisah:
+
+``` bash
+npm run dev
+```
+
+## Pengujian
+
+Jalankan automated test dengan perintah:
+
+``` bash
+php artisan test
+```
+
+Pemeriksaan frontend untuk build production:
+
+``` bash
+npm run build
+```
+
+Dokumentasi project juga menyediakan panduan demo dan laporan verifikasi
+pada folder `docs/`.
+
+## Keamanan
+
+-   Jangan mengunggah file `.env` ke repository GitHub.
+-   Pastikan `.env` tercantum di `.gitignore`.
+-   Jangan membagikan `APP_KEY`, password database, token, atau
+    kredensial rahasia.
+-   Gunakan `APP_DEBUG=false` pada environment production.
+-   Gunakan password yang kuat dan berbeda untuk akun produksi.
+-   Batasi akun demo agar tidak dapat mengubah atau menghapus data
+    penting pada website publik.
+-   Jika file `.env` atau kredensial pernah terunggah ke repository
+    publik, segera rotasi secret dan password yang terdampak.
+
+## Pengembang
+
+**EVENTLOGIX**\
+Sistem Manajemen Inventaris dan Logistik Peralatan Event
